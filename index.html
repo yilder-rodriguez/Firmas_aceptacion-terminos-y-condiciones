@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acuerdo de Compromiso y Confidencialidad - ClassControl</title>
+<style>
+  :root {
+    --azul-900: #0b1f3a;
+    --azul-800: #12305a;
+    --azul-700: #1a4480;
+    --azul-500: #2f6fc4;
+    --azul-100: #e6eefa;
+    --gris-50: #f4f6fa;
+    --gris-200: #d9dfe9;
+    --gris-600: #5a6578;
+    --texto: #1b2433;
+    --ok: #15803d;
+    --error: #b42318;
+    --radio: 14px;
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    padding: 32px 16px 56px;
+    background: linear-gradient(180deg, #dfe8f6 0%, #eef2f9 220px, #f4f6fa 100%);
+    color: var(--texto);
+    font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+  }
+
+  .hoja {
+    max-width: 860px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: var(--radio);
+    box-shadow: 0 18px 50px rgba(11, 31, 58, .16), 0 2px 6px rgba(11, 31, 58, .08);
+    overflow: hidden;
+  }
+
+  /* ---------- Documento ---------- */
+  .contrato { padding: 0; }
+
+  .membrete {
+    background: linear-gradient(135deg, var(--azul-900), var(--azul-700));
+    color: #fff;
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .membrete .marca { font-size: 1.35rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .membrete .marca span { color: #8fb8f0; }
+  .membrete .sub { font-size: .82rem; opacity: .85; letter-spacing: .05em; text-align: right; }
+
+  .cuerpo { padding: 36px 44px 12px; }
+
+  .contrato h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.55rem;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--azul-900);
+    margin: 0 0 6px;
+    letter-spacing: .02em;
+  }
+  .contrato .linea {
+    width: 90px; height: 3px; margin: 14px auto 28px;
+    background: var(--azul-500); border-radius: 3px;
+  }
+
+  .contrato h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem;
+    color: var(--azul-800);
+    margin: 30px 0 10px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--gris-200);
+  }
+
+  .contrato p { margin: 0 0 12px; text-align: justify; }
+
+  .contrato ul, .contrato ol { margin: 0 0 12px; padding-left: 22px; }
+  .contrato li { margin-bottom: 9px; text-align: justify; }
+  .contrato li::marker { color: var(--azul-500); font-weight: 700; }
+
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 14px; padding: 0; list-style: none; }
+  .roles li {
+    margin: 0; padding: 3px 12px; border-radius: 999px;
+    background: var(--azul-100); color: var(--azul-800);
+    font-size: .85rem; font-weight: 600; text-align: left;
+  }
+
+  .aviso {
+    background: var(--gris-50);
+    border-left: 4px solid var(--azul-500);
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 14px 0;
+    font-size: .95rem;
+  }
+
+  /* ---------- Aceptación ---------- */
+  .aceptacion {
+    margin: 8px 44px 0;
+    padding: 18px 20px;
+    border: 1.5px dashed var(--azul-500);
+    border-radius: 12px;
+    background: var(--azul-100);
+  }
+  .aceptacion label {
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer; font-weight: 600; color: var(--azul-900);
+  }
+  .aceptacion input[type="checkbox"] {
+    width: 22px; height: 22px; accent-color: var(--azul-700); flex-shrink: 0; cursor: pointer;
+  }
+
+  /* ---------- Firma ---------- */
+  .firma-zona { position: relative; margin: 24px 44px 40px; }
+
+  .firma-zona h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.12rem; color: var(--azul-800);
+    margin: 0 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--gris-200);
+  }
+
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+  .campos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 18px; }
+  .campo label { display: block; font-size: .85rem; font-weight: 600; color: var(--azul-800); margin-bottom: 5px; }
+  .campo input {
+    width: 100%; padding: 11px 13px; font-size: 1rem; font-family: inherit;
+    border: 1.5px solid var(--gris-200); border-radius: 9px; background: #fff; color: var(--texto);
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .campo input:focus { outline: none; border-color: var(--azul-500); box-shadow: 0 0 0 3px rgba(47, 111, 196, .18); }
+  .campo input.invalido { border-color: var(--error); background: #fff6f5; }
+
+  .firma-caja-titulo {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: .85rem; font-weight: 600; color: var(--azul-800); margin-bottom: 6px;
+  }
+  .btn-limpiar {
+    background: none; border: 0; color: var(--azul-700); font-size: .85rem; font-weight: 600;
+    cursor: pointer; text-decoration: underline; padding: 2px 4px; font-family: inherit;
+  }
+  .btn-limpiar:hover { color: var(--azul-500); }
+
+  .canvas-wrap {
+    position: relative; height: 190px;
+    border: 1.5px solid var(--gris-200); border-radius: 10px; background: #fff;
+    background-image: linear-gradient(transparent 0, transparent 139px, #cfd7e5 140px, transparent 141px);
+    overflow: hidden;
+  }
+  .canvas-wrap.invalido { border-color: var(--error); }
+  #firma { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+  .canvas-hint {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: #9aa5b8; font-size: .95rem; pointer-events: none; transition: opacity .2s;
+  }
+  .canvas-hint.oculto { opacity: 0; }
+
+  .firma-zona.bloqueada .contenido-firma { opacity: .45; filter: grayscale(.4); pointer-events: none; user-select: none; }
+  .candado {
+    display: none; position: absolute; inset: 40px 0 0; z-index: 2;
+    align-items: center; justify-content: center; text-align: center;
+    color: var(--azul-900); font-weight: 700; padding: 16px;
+  }
+  .candado span {
+    background: #fff; border: 1.5px solid var(--gris-200); padding: 12px 20px; border-radius: 999px;
+    box-shadow: 0 6px 18px rgba(11, 31, 58, .12); font-size: .95rem;
+  }
+  .firma-zona.bloqueada .candado { display: flex; }
+
+  .errores {
+    display: none; margin-top: 14px; padding: 12px 16px; border-radius: 9px;
+    background: #fff1f0; border: 1px solid #f3b8b3; color: var(--error); font-size: .92rem;
+  }
+  .errores.visible { display: block; }
+  .errores ul { margin: 0; padding-left: 18px; }
+
+  .btn-firmar {
+    display: block; width: 100%; margin-top: 20px; padding: 15px 20px;
+    font-size: 1.05rem; font-weight: 700; font-family: inherit; letter-spacing: .02em; color: #fff;
+    background: linear-gradient(135deg, var(--azul-800), var(--azul-500));
+    border: 0; border-radius: 11px; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(26, 68, 128, .3);
+    transition: transform .12s, box-shadow .12s, opacity .2s;
+  }
+  .btn-firmar:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(26, 68, 128, .35); }
+  .btn-firmar:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+
+  .exito {
+    display: none; margin: 0 44px 40px; padding: 22px 24px; border-radius: 12px;
+    background: #ecfdf3; border: 1.5px solid #86d3a2; color: #14532d; text-align: center;
+  }
+  .exito.visible { display: block; animation: aparecer .4s ease; }
+  .exito .icono { font-size: 2.2rem; line-height: 1; }
+  .exito h3 { margin: 8px 0 6px; font-size: 1.2rem; }
+  .exito p { margin: 0 0 14px; }
+  .btn-secundario {
+    background: #fff; border: 1.5px solid #86d3a2; color: #14532d; font-weight: 600;
+    padding: 9px 18px; border-radius: 9px; cursor: pointer; font-family: inherit;
+  }
+
+  @keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+  .pie { text-align: center; color: var(--gris-600); font-size: .8rem; margin-top: 18px; }
+
+  /* ---------- Estilos del PDF generado ---------- */
+  .pdf-doc { background: #fff; color: #1b2433; font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; line-height: 1.55; }
+  .pdf-doc .membrete { padding: 16px 22px; border-radius: 6px; margin-bottom: 8px; }
+  .pdf-doc .cuerpo { padding: 14px 6px 0; }
+  .pdf-doc h1 { font-size: 15pt; }
+  .pdf-doc h2 { font-size: 12pt; page-break-after: avoid; }
+  .pdf-doc li, .pdf-doc p { page-break-inside: avoid; }
+  .pdf-doc .no-break { page-break-inside: avoid; break-inside: avoid; }
+  .pdf-firma { margin: 22px 6px 0; padding-top: 14px; border-top: 2px solid #12305a; }
+  .pdf-firma h2 { font-family: Georgia, serif; font-size: 12pt; color: #12305a; margin: 0 0 10px; }
+  .pdf-firma table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 10.5pt; }
+  .pdf-firma td { padding: 5px 8px; border: 1px solid #d9dfe9; }
+  .pdf-firma td:first-child { width: 32%; background: #e6eefa; font-weight: 700; color: #12305a; }
+  .pdf-firma .caja-firma { border: 1px solid #d9dfe9; border-radius: 6px; padding: 8px; text-align: center; }
+  .pdf-firma .caja-firma img { max-width: 320px; max-height: 120px; display: block; margin: 0 auto 4px; }
+  .pdf-firma .linea-firma { border-top: 1px solid #1b2433; width: 60%; margin: 0 auto; padding-top: 4px; font-size: 9.5pt; color: #5a6578; }
+  .pdf-firma .nota { font-size: 8.5pt; color: #5a6578; margin-top: 10px; text-align: center; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 640px) {
+    body { padding: 12px 8px 40px; }
+    .membrete { flex-direction: column; align-items: flex-start; padding: 22px 22px; }
+    .membrete .sub { text-align: left; }
+    .cuerpo { padding: 26px 22px 6px; }
+    .contrato h1 { font-size: 1.25rem; }
+    .contrato p, .contrato li { text-align: left; }
+    .aceptacion { margin: 8px 22px 0; }
+    .firma-zona { margin: 22px 22px 32px; }
+    .exito { margin: 0 22px 32px; }
+    .campos { grid-template-columns: 1fr; }
+    .canvas-wrap { height: 170px; background-image: linear-gradient(transparent 0, transparent 119px, #cfd7e5 120px, transparent 121px); }
+  }
+</style>
+</head>
+<body>
+
+<noscript>Este documento requiere JavaScript habilitado para poder firmarse.</noscript>
+
+<div class="hoja">
+
+  <!-- ===== CONTENIDO DEL ACUERDO (se reutiliza en el PDF) ===== -->
+  <article class="contrato" id="contenido">
+    <div class="membrete">
+      <div class="marca">Class<span>Control</span></div>
+      <div class="sub">Documento de compromiso del equipo<br>de desarrollo</div>
+    </div>
+
+    <div class="cuerpo">
+      <h1>ACUERDO DE COMPROMISO Y CONFIDENCIALIDAD<br>SISTEMA CLASSCONTROL</h1>
+      <div class="linea"></div>
+
+      <section>
+        <h2>1. Introducción</h2>
+        <p>
+          <strong>ClassControl</strong> es el sistema que gestiona los reportes semanales del equipo de desarrollo.
+          A través de él, cada integrante registra su avance, adjunta las evidencias de su trabajo y
+          permite que el equipo administrativo revise, apruebe y haga seguimiento a las entregas.
+        </p>
+        <p>
+          Los integrantes del equipo participan bajo uno de los siguientes roles, y los reportes son
+          administrados, revisados y aprobados por los roles <strong>gerente</strong> y <strong>fullstack</strong>:
+        </p>
+        <ul class="roles">
+          <li>Backend</li>
+          <li>Frontend</li>
+          <li>Documentor</li>
+          <li>Gerente</li>
+          <li>Fullstack</li>
+        </ul>
+        <p>
+          Mediante la firma de este documento, el integrante declara conocer el funcionamiento del sistema y se
+          compromete a cumplir con las condiciones aquí establecidas.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Compromisos del Integrante</h2>
+        <p>El integrante que firma este acuerdo se compromete a:</p>
+        <ol>
+          <li>
+            <strong>Entregar los reportes semanales</strong> en las fechas estipuladas por el equipo
+            fullstack o el gerente.
+          </li>
+          <li>
+            <strong>Adjuntar las evidencias (imágenes)</strong> necesarias para respaldar el trabajo realizado
+            durante el período reportado.
+          </li>
+          <li>
+            <strong>Cumplir con las labores asignadas</strong> según su rol dentro del equipo
+            (backend, frontend o documentor).
+          </li>
+          <li>
+            <strong>Mantener la confidencialidad</strong> de los datos del sistema y de los usuarios,
+            absteniéndose de divulgarlos, copiarlos o utilizarlos para fines distintos a los del proyecto.
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>3. Consecuencias del Incumplimiento</h2>
+        <ul>
+          <li>
+            Si el integrante no cumple con las entregas en las fechas límite o no cumple con sus labores,
+            el equipo administrativo (gerente/fullstack) podrá determinar su
+            <strong>retiro (despido)</strong> o su <strong>retiro voluntario</strong> del equipo.
+          </li>
+          <li>
+            Se notificará al integrante y se procederá según las normas del equipo.
+          </li>
+        </ul>
+        <div class="aviso">
+          La firma de este acuerdo implica que el integrante ha comprendido sus compromisos y las
+          consecuencias de no cumplirlos.
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <!-- ===== ACEPTACIÓN ===== -->
+  <div class="aceptacion">
+    <label for="acepto">
+      <input type="checkbox" id="acepto">
+      <span>He leído y acepto los términos</span>
+    </label>
+  </div>
+
+  <!-- ===== FIRMA DIGITAL ===== -->
+  <section class="firma-zona bloqueada" id="zonaFirma" aria-live="polite">
+    <h2>Firma Digital</h2>
+
+    <div class="candado"><span>🔒 Marca la casilla de aceptación para habilitar la firma</span></div>
+
+    <div class="contenido-firma">
+      <fieldset id="campos" disabled>
+        <div class="campos">
+          <div class="campo">
+            <label for="nombre">Nombre Completo</label>
+            <input type="text" id="nombre" placeholder="Ej: Juan Pérez Gómez" autocomplete="name" maxlength="80">
+          </div>
+          <div class="campo">
+            <label for="documento">Documento de Identidad</label>
+            <input type="text" id="documento" placeholder="Número de documento" autocomplete="off" inputmode="numeric" maxlength="20">
+          </div>
+        </div>
+
+        <div class="firma-caja-titulo">
+          <span>Firma (dibuja con el mouse o con el dedo)</span>
+          <button type="button" class="btn-limpiar" id="btnLimpiar">Borrar firma</button>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <canvas id="firma" aria-label="Espacio para dibujar la firma"></canvas>
+          <div class="canvas-hint" id="canvasHint">Firma aquí</div>
+        </div>
+      </fieldset>
+
+      <div class="errores" id="errores" role="alert"></div>
+
+      <button type="button" class="btn-firmar" id="btnFirmar" disabled>Firmar y Aceptar Acuerdo</button>
+    </div>
+  </section>
+
+  <!-- ===== MENSAJE DE ÉXITO ===== -->
+  <div class="exito" id="exito" role="status">
+    <div class="icono">✅</div>
+    <h3>¡Acuerdo firmado con éxito!</h3>
+    <p>Tu PDF se ha generado y descargado automáticamente. Guarda una copia para tus registros.</p>
+    <button type="button" class="btn-secundario" id="btnNuevo">Firmar otro acuerdo</button>
+  </div>
+</div>
+
+<p class="pie">ClassControl · Acuerdo de Compromiso y Confidencialidad</p>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s) { return document.querySelector(s); };
+
+  var chk = $('#acepto');
+  var btnFirmar = $('#btnFirmar');
+  var btnLimpiar = $('#btnLimpiar');
+  var btnNuevo = $('#btnNuevo');
+  var zona = $('#zonaFirma');
+  var campos = $('#campos');
+  var inNombre = $('#nombre');
+  var inDocumento = $('#documento');
+  var canvas = $('#firma');
+  var wrap = $('#canvasWrap');
+  var hint = $('#canvasHint');
+  var errores = $('#errores');
+  var exito = $('#exito');
+  var ctx = canvas.getContext('2d');
+
+  var dibujando = false;
+  var hayFirma = false;
+  var longitud = 0;
+  var ultimo = null;
+
+  /* ---------------- Canvas ---------------- */
+
+  function configurarTrazo() {
+    var dpr = Math.max(window.devicePixelRatio || 1, 1);
+    ctx.lineWidth = 2.4 * dpr;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.strokeStyle = '#0b1f3a';
+    ctx.fillStyle = '#0b1f3a';
+  }
+
+  function ajustarCanvas() {
+    var rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var dpr = Math.max(window.devicePixelRatio || 1, 1);
+    var w = Math.round(rect.width * dpr);
+    var h = Math.round(rect.height * dpr);
+    if (canvas.width === w && canvas.height === h) return;
+
+    var previo = hayFirma ? canvas.toDataURL('image/png') : null;
+    canvas.width = w;
+    canvas.height = h;
+    configurarTrazo();
+
+    if (previo) {
+      var img = new Image();
+      img.onload = function () { ctx.drawImage(img, 0, 0, w, h); };
+      img.src = previo;
+    }
+  }
+
+  function posicion(e) {
+    var r = canvas.getBoundingClientRect();
+    var p = (e.touches && e.touches.length) ? e.touches[0] : e;
+    return {
+      x: (p.clientX - r.left) * canvas.width / r.width,
+      y: (p.clientY - r.top) * canvas.height / r.height
+    };
+  }
+
+  function bloqueada() { return zona.classList.contains('bloqueada'); }
+
+  function inicio(e) {
+    if (bloqueada()) return;
+    e.preventDefault();
+    dibujando = true;
+    ultimo = posicion(e);
+    ctx.beginPath();
+    ctx.arc(ultimo.x, ultimo.y, ctx.lineWidth / 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function mover(e) {
+    if (!dibujando) return;
+    e.preventDefault();
+    var p = posicion(e);
+    ctx.beginPath();
+    ctx.moveTo(ultimo.x, ultimo.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    longitud += Math.hypot(p.x - ultimo.x, p.y - ultimo.y);
+    ultimo = p;
+    if (longitud > 20 && !hayFirma) {
+      hayFirma = true;
+      hint.classList.add('oculto');
+      wrap.classList.remove('invalido');
+    }
+  }
+
+  function fin(e) {
+    if (!dibujando) return;
+    if (e && e.cancelable) e.preventDefault();
+    dibujando = false;
+    ultimo = null;
+  }
+
+  // Mouse
+  canvas.addEventListener('mousedown', inicio);
+  canvas.addEventListener('mousemove', mover);
+  window.addEventListener('mouseup', fin);
+  canvas.addEventListener('mouseleave', fin);
+
+  // Touch (passive:false para poder usar preventDefault y evitar el scroll al firmar)
+  canvas.addEventListener('touchstart', inicio, { passive: false });
+  canvas.addEventListener('touchmove', mover, { passive: false });
+  canvas.addEventListener('touchend', fin, { passive: false });
+  canvas.addEventListener('touchcancel', fin, { passive: false });
+
+  function limpiarFirma() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hayFirma = false;
+    longitud = 0;
+    hint.classList.remove('oculto');
+  }
+
+  btnLimpiar.addEventListener('click', limpiarFirma);
+  window.addEventListener('resize', ajustarCanvas);
+
+  /* ---------------- Bloqueo / checkbox ---------------- */
+
+  function actualizarBloqueo() {
+    var activo = chk.checked;
+    zona.classList.toggle('bloqueada', !activo);
+    campos.disabled = !activo;
+    btnFirmar.disabled = !activo;
+    if (activo) {
+      setTimeout(function () { ajustarCanvas(); inNombre.focus({ preventScroll: true }); }, 30);
+    }
+  }
+
+  chk.addEventListener('change', actualizarBloqueo);
+
+  /* ---------------- Utilidades ---------------- */
+
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function nombreArchivo(nombre) {
+    var limpio = nombre
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .trim().replace(/\s+/g, '_')
+      .replace(/[^A-Za-z0-9_\-]/g, '');
+    return 'Acuerdo_ClassControl_' + (limpio || 'Integrante') + '.pdf';
+  }
+
+  function mostrarErrores(lista) {
+    errores.innerHTML = '<ul>' + lista.map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>';
+    errores.classList.add('visible');
+  }
+
+  function ocultarErrores() {
+    errores.classList.remove('visible');
+    errores.innerHTML = '';
+  }
+
+  [inNombre, inDocumento].forEach(function (el) {
+    el.addEventListener('input', function () { el.classList.remove('invalido'); });
+  });
+
+  /* ---------------- Validación ---------------- */
+
+  function validar() {
+    var msgs = [];
+    var nombre = inNombre.value.trim();
+    var doc = inDocumento.value.trim();
+
+    inNombre.classList.remove('invalido');
+    inDocumento.classList.remove('invalido');
+    wrap.classList.remove('invalido');
+
+    if (!nombre) {
+      msgs.push('Ingresa tu nombre completo.');
+      inNombre.classList.add('invalido');
+    } else if (nombre.length < 5) {
+      msgs.push('El nombre completo parece incompleto.');
+      inNombre.classList.add('invalido');
+    }
+
+    if (!doc) {
+      msgs.push('Ingresa tu documento de identidad.');
+      inDocumento.classList.add('invalido');
+    } else if (doc.length < 5) {
+      msgs.push('El documento de identidad parece incompleto.');
+      inDocumento.classList.add('invalido');
+    }
+
+    if (!hayFirma) {
+      msgs.push('Dibuja tu firma en el recuadro.');
+      wrap.classList.add('invalido');
+    }
+
+    return { ok: msgs.length === 0, msgs: msgs, nombre: nombre, documento: doc };
+  }
+
+  /* ---------------- Generación del PDF ---------------- */
+
+  function crearDocumentoPDF(nombre, documento, firmaUrl) {
+    var ahora = new Date();
+    var fecha = ahora.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
+    var hora = ahora.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' });
+
+    var cont = document.createElement('div');
+    cont.className = 'pdf-doc';
+
+    var cuerpo = $('#contenido').cloneNode(true);
+    cuerpo.removeAttribute('id');
+    cont.appendChild(cuerpo);
+
+    var firma = document.createElement('div');
+    firma.className = 'pdf-firma no-break';
+    firma.innerHTML =
+      '<h2>Datos y Firma del Integrante</h2>' +
+      '<table>' +
+        '<tr><td>Nombre completo</td><td>' + esc(nombre) + '</td></tr>' +
+        '<tr><td>Documento de identidad</td><td>' + esc(documento) + '</td></tr>' +
+        '<tr><td>Fecha de firma</td><td>' + esc(fecha) + ', ' + esc(hora) + '</td></tr>' +
+        '<tr><td>Aceptación</td><td>El integrante declara haber leído y aceptado los términos de este acuerdo.</td></tr>' +
+      '</table>' +
+      '<div class="caja-firma">' +
+        '<img src="' + firmaUrl + '" alt="Firma digital">' +
+        '<div class="linea-firma">' + esc(nombre) + '</div>' +
+      '</div>' +
+      '<p class="nota">Documento firmado digitalmente a través del sistema ClassControl.</p>';
+    cont.appendChild(firma);
+
+    return cont;
+  }
+
+  function generarPDF(nombre, documento) {
+    if (typeof html2pdf === 'undefined') {
+      return Promise.reject(new Error('No se pudo cargar la librería html2pdf.js. Verifica tu conexión a internet e inténtalo de nuevo.'));
+    }
+
+    var firmaUrl = canvas.toDataURL('image/png');
+    var elemento = crearDocumentoPDF(nombre, documento, firmaUrl);
+
+    var opciones = {
+      margin: [12, 12, 14, 12],
+      filename: nombreArchivo(nombre),
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', scrollY: 0 },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['css', 'legacy'], avoid: ['.no-break', 'h2'] }
+    };
+
+    return html2pdf().set(opciones).from(elemento).save();
+  }
+
+  /* ---------------- Acción principal ---------------- */
+
+  btnFirmar.addEventListener('click', function () {
+    if (bloqueada() || btnFirmar.disabled) return;
+
+    ocultarErrores();
+    var r = validar();
+    if (!r.ok) {
+      mostrarErrores(r.msgs);
+      return;
+    }
+
+    var textoOriginal = btnFirmar.textContent;
+    btnFirmar.disabled = true;
+    btnFirmar.textContent = 'Generando PDF…';
+
+    generarPDF(r.nombre, r.documento)
+      .then(function () {
+        zona.style.display = 'none';
+        exito.classList.add('visible');
+        chk.disabled = true;
+        exito.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      })
+      .catch(function (err) {
+        mostrarErrores([(err && err.message) ? err.message : 'Ocurrió un error al generar el PDF. Inténtalo de nuevo.']);
+        btnFirmar.disabled = false;
+        btnFirmar.textContent = textoOriginal;
+      })
+      .then(function () {
+        btnFirmar.textContent = textoOriginal;
+      });
+  });
+
+  /* ---------------- Reiniciar ---------------- */
+
+  btnNuevo.addEventListener('click', function () {
+    exito.classList.remove('visible');
+    zona.style.display = '';
+    inNombre.value = '';
+    inDocumento.value = '';
+    limpiarFirma();
+    ocultarErrores();
+    chk.disabled = false;
+    chk.checked = false;
+    actualizarBloqueo();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------------- Inicio ---------------- */
+
+  ajustarCanvas();
+  actualizarBloqueo();
+})();
+</script>
+</body>
+</html>
